@@ -10,7 +10,7 @@ Protótipo acadêmico da disciplina **Inteligência Artificial para Negócios** 
 | --- | --- |
 | `apps-script/` | Código do protótipo em Google Apps Script: agente, regras, página web e Pix de teste |
 | `prototipo/` | Simulador de regras com 13 cotações reais coletadas no Google Voos (30/11/2026) |
-| `apresentacao/` | As quatro versões da apresentação (slides, sem bordas, narrada com voz sintética e com a voz do grupo) |
+| `apresentacao/` | As quatro versões da apresentação (slides, sem bordas e duas narradas por vozes de IA: Kokoro e ElevenLabs) |
 | `testes/` | Testes automatizados que rodam o código real com todas as APIs simuladas |
 
 ## Como abrir no Codespaces
