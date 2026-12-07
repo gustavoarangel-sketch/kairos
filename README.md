@@ -43,7 +43,22 @@ Os testes não fazem nenhuma chamada externa: Google Sheets, SerpApi, Claude e A
 | `ANTHROPIC_API_KEY` | Claude API | Interpretar o pedido em linguagem natural |
 | `ABACATEPAY_API_KEY` | AbacatePay | Pix em modo de teste (o código recusa chaves que não sejam de teste, `abc_dev_`) |
 
-Para rodar o protótipo de verdade, crie um projeto no Apps Script, copie os arquivos de `apps-script/`, cadastre as suas próprias chaves e publique como aplicativo da Web.
+Para rodar o protótipo de verdade, use a sua própria conta Google e as suas próprias chaves (passo a passo abaixo).
+
+## Publicar no Google Apps Script pelo Codespaces
+
+O script `scripts/apps-script.sh` usa o [clasp](https://github.com/google/clasp), a ferramenta oficial do Google, para criar uma planilha com o script e enviar o código.
+
+1. Com a conta Google que vai hospedar o projeto, ative a **API do Google Apps Script** em https://script.google.com/home/usersettings. Contas institucionais podem ter essa opção bloqueada pelo administrador.
+2. No terminal do Codespace, rode `./scripts/apps-script.sh login`. Abra o link exibido, entre com a conta e autorize. O navegador vai parar numa página de `localhost` que não carrega: copie o endereço inteiro dela e cole no terminal.
+3. Rode `./scripts/apps-script.sh criar`. Uma planilha "k.AI.ros", já com o script, é criada no seu Google Drive.
+4. Rode `./scripts/apps-script.sh abrir` para abrir o editor do Apps Script e então:
+   - em **Configurações do projeto → Propriedades do script**, cadastre as chaves da tabela acima;
+   - abra a planilha, recarregue e use **Compra na hora certa → 1. Configurar planilha**, autorizando as permissões;
+   - em **Implantar → Nova implantação → App da Web**, publique a página. O manifesto já deixa o acesso restrito ao domínio da sua conta.
+5. Depois de alterar o código no repositório, rode `./scripts/apps-script.sh enviar` e crie uma nova versão da implantação.
+
+O login fica salvo apenas no seu Codespace (`~/.clasprc.json`), e o arquivo `.clasp.json`, que liga o repositório ao seu projeto, não é versionado.
 
 ## Limites conhecidos
 

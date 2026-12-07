@@ -1,9 +1,20 @@
 {
   "name": "k.AI.ros",
   "image": "mcr.microsoft.com/devcontainers/python:3.12",
-  "features": { "ghcr.io/devcontainers/features/node:1": { "version": "22" } },
-  "postCreateCommand": "pip install playwright pillow && python -m playwright install --with-deps chromium",
-  "forwardPorts": [8000],
-  "portsAttributes": { "8000": { "label": "Apresentações e simulador", "onAutoForward": "openPreview" } },
+  "features": {
+    "ghcr.io/devcontainers/features/node:1": {
+      "version": "22"
+    }
+  },
+  "postCreateCommand": "pip install playwright pillow && python -m playwright install --with-deps chromium && npm install -g @google/clasp",
+  "forwardPorts": [
+    8000
+  ],
+  "portsAttributes": {
+    "8000": {
+      "label": "Apresentações e simulador",
+      "onAutoForward": "openPreview"
+    }
+  },
   "postAttachCommand": "python -m http.server 8000"
 }
