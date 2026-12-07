@@ -1,6 +1,8 @@
 # k.AI.ros: IA que compra na hora certa
 
-Protótipo acadêmico da disciplina **Inteligência Artificial para Negócios** (pós-graduação FAE). Um agente monitora ofertas de passagens aéreas e só "compra" quando todas as regras definidas pelo usuário são atendidas. Tudo é simulado: nada é comprado, reservado ou pago.
+Protótipo acadêmico da disciplina **Inteligência Artificial para Negócios** (pós-graduação FAE).
+
+**Grupo:** João Gilberto Muraro, Gustavo Rangel, Rafael Marcovicz dos Santos, Emanuely Stefany e Isabella Bressane. Um agente monitora ofertas de passagens aéreas e só "compra" quando todas as regras definidas pelo usuário são atendidas. Tudo é simulado: nada é comprado, reservado ou pago.
 
 **Princípio:** a IA interpreta o pedido; regras determinísticas decidem a compra.
 
