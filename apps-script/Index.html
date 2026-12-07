@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<base target="_top">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+/* layout e tipografia do protótipo no Lovable; destaque em laranja, a cor da logo */
+:root{
+  --fundo:oklch(98.5% .004 270);--ink:oklch(22% .06 268);--cartao:#fff;
+  --secundario:oklch(96.8% .007 247.9);--muted:oklch(52% .046 257.4);--linha:oklch(92.9% .013 255.5);
+  --ai:#f58210;--ai-texto:#9c4e00;--ai-suave:#fff4e8;--gradiente:linear-gradient(135deg,#ff9d26,#f27500);
+  --ok:#17703f;--ok-bg:#e2f4e9;--bad:#b3261e;--bad-bg:#fbe9e7;
+  --raio:.875rem;--sombra:0 1px 2px oklch(22% .06 268/.06),0 12px 32px -16px oklch(22% .06 268/.18);
+  --titulo:"Space Grotesk",system-ui,sans-serif;--texto:Inter,system-ui,sans-serif;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:var(--fundo);color:var(--ink);font:15px/1.5 var(--texto)}
+.topo{background:var(--cartao);border-bottom:1px solid var(--linha)}
+.topo>div{max-width:896px;margin:0 auto;padding:14px 24px;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-start;gap:8px 16px}
+.logo{height:40px;width:auto;display:block}
+.lema{margin:4px 0 0;font-size:12px;color:var(--muted)}
+.sim{margin:0 0 0 auto;max-width:300px;font-size:10.5px;line-height:1.4;text-align:right;color:var(--ai-texto);background:var(--ai-suave);border-radius:10px;padding:5px 10px}
+main{max-width:896px;margin:0 auto;padding:28px 24px 48px;display:flex;flex-direction:column;gap:20px}
+h1{order:-1;font:700 30px/1.2 var(--titulo);letter-spacing:-.015em;margin:8px 0 0;text-wrap:balance}
+h2{font:600 12px/1.3 var(--texto);letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:0 0 12px}
+ol.etapas{order:-3;list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.etapas li{font-size:12px;font-weight:500;color:var(--muted);line-height:1.3}
+.etapas li::before{content:"";display:block;height:6px;border-radius:99px;background:var(--linha);margin-bottom:8px}
+.etapas li.feito,.etapas li.agora{color:var(--ink)}
+.etapas li.agora{font-weight:700}
+.etapas li.feito::before{background:var(--gradiente)}
+.etapas li.agora::before{background:linear-gradient(90deg,var(--ai) 55%,var(--linha) 55%)}
+#aviso{order:-2;display:flex;gap:10px;align-items:center;margin:0;padding:12px 16px;border-radius:var(--raio);background:var(--ink);color:#fff;font-weight:500}
+#aviso.erro{background:var(--bad-bg);color:var(--bad)}
+#aviso.ocupado::before{content:"";flex:none;width:16px;height:16px;border-radius:50%;border:3px solid #ffffff44;border-top-color:var(--ai);animation:gira .9s linear infinite}
+@keyframes gira{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){#aviso.ocupado::before{animation:none}}
+.cartao{background:var(--cartao);border:1px solid var(--linha);border-radius:1.1rem;padding:24px;min-width:0;box-shadow:var(--sombra)}
+label{display:flex;flex-direction:column;gap:3px;font-size:12.5px;color:var(--muted);font-weight:600;min-width:0}
+input,textarea{font:inherit;color:var(--ink);background:var(--cartao);border:1px solid var(--linha);border-radius:10px;padding:8px 11px;width:100%;min-width:0}
+textarea{resize:vertical}
+#pedido{min-height:96px;font-size:16px;background:var(--ai-suave);border-color:#f8d9b6;border-radius:var(--raio);padding:16px}
+.falta input{border-color:var(--bad);background:var(--bad-bg)}
+fieldset{border:0;padding:0;margin:0;min-width:0}
+.linha{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px;align-items:center;justify-content:flex-end}
+.linha .texto{margin-right:auto}
+button{font:600 14px var(--texto);border-radius:12px;padding:11px 20px;border:1px solid var(--linha);background:var(--cartao);color:var(--ink);cursor:pointer}
+button.principal{background:var(--gradiente);border-color:transparent;box-shadow:var(--sombra)}
+button.principal:hover:enabled{filter:brightness(1.05)}
+button.perigo{color:var(--bad)}
+button.texto{border:0;padding:6px 0;background:none;color:var(--ai-texto);text-decoration:underline}
+button:disabled{opacity:.45;cursor:not-allowed}
+:focus-visible{outline:3px solid var(--ai-texto);outline-offset:2px}
+.nota{font-size:12.5px;color:var(--muted);margin:8px 0 0}
+details{margin-top:14px;border-top:1px solid var(--linha);padding-top:12px}
+summary{cursor:pointer;font-weight:600;font-size:13.5px;color:var(--ai-texto)}
+.campos{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}
+.marca-op{flex-direction:row;align-items:center;gap:8px;color:var(--ink)}
+.marca-op input{width:auto}
+.pill{display:inline-block;border-radius:99px;padding:4px 12px;font-weight:600;font-size:12px;background:var(--secundario);color:var(--ink)}
+.pill.ok{background:var(--ok-bg);color:var(--ok)}.pill.bad{background:var(--bad-bg);color:var(--bad)}.pill.warn{background:var(--ai-suave);color:var(--ai-texto)}
+
+#condicoes{display:flex;flex-direction:column;gap:20px}
+.blocos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.bloco{background:var(--secundario);border-radius:12px;padding:12px 16px;min-width:0;overflow-wrap:anywhere}
+.bloco small,.resumo small{display:block;font-size:12px;color:var(--muted)}
+.bloco strong{display:block;font-weight:600}
+.bloco span{font-size:13px}
+.trio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.resumo strong{display:block;font-weight:600}
+.resumo strong.grande{font:700 26px/1.3 var(--titulo)}
+.resumo .nota{margin-top:6px}
+.acoes{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px}
+.acoes .linha{margin:0}
+
+.grupo{font-weight:600;margin:16px 0 8px;font-size:14px}
+.oferta{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:4px 16px;align-items:center;background:var(--secundario);border:1px solid transparent;border-radius:12px;padding:12px 16px;margin-bottom:8px}
+.oferta.passa{border-color:var(--ok);background:var(--ok-bg)}
+.oferta.vendedor{grid-template-columns:minmax(0,1fr) auto}
+.hora{font:700 22px/1 var(--titulo);min-width:62px}
+.oferta .det{min-width:0;overflow-wrap:anywhere}
+.oferta .det strong{display:block;font-weight:600}
+.oferta .det small{color:var(--muted)}
+.oferta .valor{text-align:right;font:700 17px var(--titulo);white-space:nowrap}
+.oferta .valor .pill{display:block;width:fit-content;margin:4px 0 0 auto;white-space:normal;max-width:170px;font-family:var(--texto)}
+.oferta.passa .pill{background:#fff}
+
+.pix{display:flex;flex-wrap:wrap;gap:24px;align-items:flex-start}
+.qr{border:3px dashed var(--bad);border-radius:var(--raio);padding:10px;text-align:center;color:var(--bad);font-weight:700;font-size:12px}
+.qr img{display:block;width:190px;height:190px;image-rendering:pixelated;margin:6px auto}
+.dados{flex:1 1 240px;min-width:0}.dados p{margin:6px 0}
+.dados textarea{min-height:62px;font-size:12px;overflow-wrap:anywhere}
+.preco{font:700 36px/1.1 var(--titulo)}
+#pixbox.pago{border-color:var(--ok);background:#f5fcf8}
+
+ul.tempo{list-style:none;margin:0;padding:0}
+.tempo li{position:relative;padding:0 0 14px 24px}
+.tempo li::before{content:"";position:absolute;left:3px;top:6px;width:10px;height:10px;border-radius:50%;background:var(--muted);z-index:1}
+.tempo li::after{content:"";position:absolute;left:7px;top:10px;bottom:-6px;width:2px;background:var(--linha)}
+.tempo li:last-child::after{display:none}
+.tempo li.ok::before{background:var(--ok)}.tempo li.warn::before{background:var(--ai)}.tempo li.bad::before{background:var(--bad)}
+.tempo small{color:var(--muted);display:block;overflow-wrap:anywhere}
+@media (max-width:640px){
+  .topo>div,main{padding-left:16px;padding-right:16px}
+  h1{font-size:24px}.logo{height:34px}.sim{max-width:100%}
+  .cartao{padding:16px}
+  .blocos{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .trio,.campos{grid-template-columns:minmax(0,1fr)}
+  .etapas li{font-size:10.5px}
+  .oferta{grid-template-columns:auto minmax(0,1fr)}
+  .oferta .valor{grid-column:1/-1;display:flex;justify-content:space-between;align-items:center}
+  .oferta .valor .pill{margin:0}
+}
+</style>
+</head>
+<body>
+<header class="topo"><div>
+  <div><img class="logo" src="data:image/png;base64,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" alt="k.AI.ros"><p class="lema">Você define as regras. A IA faz a compra.</p></div>
+  <p class="sim">Protótipo acadêmico: nada é comprado ou reservado e o Pix é só de teste. As cotações vêm do Google Voos pela SerpApi e podem mudar.</p>
+</div></header>
+<main>
+ <ol class="etapas" id="etapas" aria-label="Etapas">
+  <li>1. Criar pedido</li><li>2. Autorizar</li><li>3. IA monitorando</li><li>4. Compra concluída</li>
+ </ol>
+ <p id="aviso" role="status" class="ocupado">Carregando…</p>
+ <h1 id="titulo">Qual viagem você quer que eu compre?</h1>
+
+ <section class="cartao" id="criar" style="order:1">
+  <h2 id="criar_titulo" hidden>Nova viagem</h2>
+  <fieldset id="formset">
+   <textarea id="pedido" aria-label="Escreva seu pedido" placeholder="Ex.: ida e volta Curitiba–São Paulo até R$ 800, de 15 a 18/01/2027, direto, com bagagem de mão."></textarea>
+   <div class="linha"><button type="button" class="texto" id="exemplo">Usar um exemplo</button><button type="button" class="principal" id="interpretar">Interpretar e buscar</button></div>
+   <p class="nota" id="consentimento">Ao clicar, a IA interpreta o pedido, autoriza a ordem e já busca ofertas.</p>
+   <p class="nota" id="pixinfo" hidden></p>
+   <details id="manual"><summary>Ajustar as condições manualmente</summary>
+    <div class="campos">
+     <label>Origem (código)<input id="origem" type="text"></label><label>Destino (códigos)<input id="destino" type="text"></label>
+     <label>Data de ida<input id="data_ida" type="date"></label><label>Data de volta<input id="data_volta" type="date"></label>
+     <label>Ida: a partir de<input id="ida_de" type="time"></label><label>Ida: até<input id="ida_ate" type="time"></label>
+     <label>Volta: a partir de<input id="volta_de" type="time"></label><label>Volta: até<input id="volta_ate" type="time"></label>
+     <label>Preço máximo total (R$)<input id="preco_maximo" type="number" min="1"></label><label>Validade (dias)<input id="validade_dias" type="number" min="1"></label>
+     <label class="marca-op"><input id="voo_direto" type="checkbox">Somente voo direto</label>
+     <label class="marca-op"><input id="bagagem_mao" type="checkbox">Exigir bagagem de mão</label>
+    </div>
+    <div class="linha"><button type="button" class="principal" id="autorizar">Autorizar e buscar</button></div>
+    <p class="nota">Ao clicar, você autoriza uma compra simulada dentro destes campos.</p>
+   </details>
+  </fieldset>
+ </section>
+
+ <section class="cartao" id="pixbox" style="order:2" hidden>
+  <h2>Pagamento</h2>
+  <div class="pix">
+   <div class="qr" id="pixqr">PIX DE TESTE<img id="pixqrimg" alt="QR code do Pix de teste">NÃO USE O APP DO BANCO</div>
+   <div class="dados">
+    <div class="preco" id="pixtotal"></div>
+    <p id="pixvoos" class="nota"></p>
+    <p id="pixestado"></p>
+    <label id="pixcopialabel">Pix copia e cola (teste)<textarea id="pixcopia" readonly></textarea></label>
+    <div class="linha"><button type="button" class="principal" id="pagar">Simular pagamento</button></div>
+   </div>
+  </div>
+ </section>
+
+ <div id="condicoes" style="order:3" hidden>
+  <section class="cartao">
+   <h2>Condições da compra</h2>
+   <div class="blocos">
+    <div class="bloco"><small>Origem</small><strong id="c_origem"></strong></div>
+    <div class="bloco"><small>Destino</small><strong id="c_destino"></strong></div>
+    <div class="bloco"><small>Conexões</small><strong id="c_direto"></strong></div>
+    <div class="bloco"><small>Ida</small><strong id="c_ida"></strong><span id="c_idah"></span></div>
+    <div class="bloco"><small>Volta</small><strong id="c_volta"></strong><span id="c_voltah"></span></div>
+    <div class="bloco"><small>Bagagem de mão</small><strong id="c_bagagem"></strong></div>
+   </div>
+  </section>
+  <div class="trio">
+   <section class="cartao resumo"><h2>Orçamento</h2><small>Valor máximo total</small><strong class="grande" id="c_max"></strong><p class="nota">Ida e volta, com taxas.</p></section>
+   <section class="cartao resumo"><h2>Validade</h2><small id="c_validade_rotulo">Ordem válida até</small><strong id="c_validade"></strong><p class="nota" id="cota"></p></section>
+   <section class="cartao resumo"><h2>Pagamento</h2><small>Forma autorizada</small><strong id="c_pagamento"></strong><p class="nota">Nenhum dinheiro é movimentado.</p></section>
+  </div>
+  <div class="acoes">
+   <span class="pill" id="status">Carregando</span>
+   <div class="linha"><button type="button" class="perigo" id="cancelar">Cancelar ordem</button><button type="button" id="atualizar">Atualizar</button><button type="button" class="principal" id="verificar">Verificar agora</button></div>
+  </div>
+ </div>
+
+ <section class="cartao" id="ofertas" style="order:4" hidden>
+  <h2>O que a IA avaliou</h2><p class="nota" id="quando"></p><div id="avaliadas"></div>
+ </section>
+
+ <section class="cartao" id="historico" style="order:5" hidden>
+  <h2>Histórico de decisões</h2><ul class="tempo" id="log"></ul>
+ </section>
+</main>
+<script>
+const $ = id => document.getElementById(id);
+const TEXTOS = ['origem','destino','data_ida','data_volta','ida_de','ida_ate','volta_de','volta_ate','preco_maximo','validade_dias'];
+const MARCAS = ['voo_direto','bagagem_mao'];
+const OBRIGATORIOS = {origem:'origem',destino:'destino',data_ida:'data de ida',data_volta:'data de volta',preco_maximo:'preço máximo'};
+const PADROES = {ida_de:'00:00',ida_ate:'23:59',volta_de:'00:00',volta_ate:'23:59',validade_dias:7};
+const EXEMPLO = 'Ida e volta Curitiba–São Paulo até R$ 800, de 15 a 18/01/2027, ida entre 06h e 10h, volta entre 17h e 22h, direto, com bagagem de mão, válida por 7 dias.';
+let estado = null, ocupado = false, etapaLocal = null;
+const el = (tag, txt, cls) => { const e=document.createElement(tag); if(txt!=null)e.textContent=txt; if(cls)e.className=cls; return e; };
+const chamar = (nome, ...args) => new Promise((ok, erro) => google.script.run.withSuccessHandler(ok).withFailureHandler(erro)[nome](...args));
+const reais = v => Number(v).toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
+const dia = d => String(d||'').split('-').reverse().join('/');
+const faixa = (a,b) => a==='00:00'&&b==='23:59' ? 'qualquer horário' : 'das '+a+' às '+b;
+const CORES = {ativa:'ok','comprada (simulada)':'ok','aguardando pagamento':'warn','pix expirado':'bad',cancelada:'bad',vencida:'warn'};
+
+function preencher(o){
+  TEXTOS.forEach(c=>{ if(o[c]!=null) $(c).value=o[c]; });
+  MARCAS.forEach(c=>{ if(o[c]!=null) $(c).checked=o[c]==='sim'; });
+}
+function lerCampos(){
+  const c={}; TEXTOS.forEach(k=>c[k]=$(k).value.trim()); MARCAS.forEach(k=>c[k]=$(k).checked?'sim':'nao');
+  c.origem=c.origem.toUpperCase(); c.destino=c.destino.toUpperCase().replace(/\s/g,'');
+  return c;
+}
+function botoes(){
+  const s = estado && estado.status, ativa = s==='ativa', aguardando = s==='aguardando pagamento';
+  $('formset').disabled = ocupado || !estado || ativa || aguardando;
+  $('criar').hidden = !ocupado && (ativa || aguardando);
+  $('cancelar').disabled = ocupado || !(ativa || aguardando);
+  $('cancelar').hidden = !(ativa || aguardando);
+  $('verificar').disabled = ocupado || !ativa;
+  $('verificar').hidden = !ativa;
+  $('atualizar').disabled = ocupado;
+  $('pagar').disabled = ocupado || !aguardando;
+}
+/** feito = quantas etapas já terminaram; a seguinte fica destacada. */
+function pintarEtapas(){
+  const s = estado && estado.status;
+  const feito = etapaLocal!=null ? etapaLocal : ({ativa:2,'aguardando pagamento':3,'comprada (simulada)':4}[s]||0);
+  [...$('etapas').children].forEach((li,i)=>{
+    li.className = i<feito?'feito':i===feito?'agora':'';
+    if(i===feito) li.setAttribute('aria-current','step'); else li.removeAttribute('aria-current');
+  });
+}
+function pintarPix(novo){
+  const p = novo.pix;
+  $('pixbox').hidden = !p;
+  const recado = {
+    desligado:'Pix de teste desligado: falta cadastrar ABACATEPAY_API_KEY. A compra simulada termina sem pagamento.',
+    'chave recusada':'A chave cadastrada não é de teste (abc_dev_) e foi recusada. Troque a chave antes de autorizar.'
+  }[novo.modoPix];
+  $('pixinfo').hidden = !recado; $('pixinfo').textContent = recado || '';
+  $('consentimento').textContent = 'Ao clicar, a IA interpreta o pedido, autoriza a ordem e já busca ofertas.' +
+    (novo.modoPix==='teste'?' A compra só termina quando você simular o pagamento.':'');
+  if(!p) return;
+  $('pixbox').classList.toggle('pago', !!p.pago);
+  $('pixbox').style.order = p.pago ? 0 : 2;
+  $('pixtotal').textContent = reais(p.total);
+  $('pixvoos').replaceChildren(el('span',p.vendedor), el('br'), el('span','Ida: '+p.ida), el('br'), el('span','Volta: '+p.volta));
+  $('pixestado').replaceChildren(el('span', p.pago?'Pagamento de teste confirmado':'Aguardando pagamento', 'pill '+(p.pago?'ok':'warn')),
+    el('span', p.pago?' '+p.id : ' vence às '+new Date(p.venceEm).toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'}), 'nota'));
+  $('pixqr').hidden = p.pago || !p.qr;
+  if(p.qr) $('pixqrimg').src = p.qr; else $('pixqrimg').removeAttribute('src');
+  $('pixcopialabel').hidden = !!p.pago;
+  $('pixcopia').value = p.copia || '';
+  $('pagar').hidden = !!p.pago;
+}
+function pintarCondicoes(novo){
+  const o = novo.ordem, s = novo.status;
+  $('condicoes').hidden = s==='rascunho';
+  $('c_origem').textContent = o.origem;
+  $('c_destino').textContent = String(o.destino).split(',').join(', ');
+  $('c_direto').textContent = o.voo_direto==='sim'?'Somente voo direto':'Aceita conexão';
+  $('c_ida').textContent = dia(o.data_ida); $('c_idah').textContent = faixa(o.ida_de,o.ida_ate);
+  $('c_volta').textContent = dia(o.data_volta); $('c_voltah').textContent = faixa(o.volta_de,o.volta_ate);
+  $('c_bagagem').textContent = o.bagagem_mao==='sim'?'Exigida':'Não exigida';
+  $('c_max').textContent = reais(String(o.preco_maximo).replace(',','.'));
+  $('c_validade_rotulo').textContent = s==='ativa' ? 'Ordem válida até' : 'Situação da ordem';
+  $('c_validade').textContent = s==='ativa' ? new Date(novo.venceEm).toLocaleDateString('pt-BR') : s.charAt(0).toUpperCase()+s.slice(1);
+  $('c_pagamento').textContent = {teste:'Pix de teste',desligado:'Sem pagamento (Pix desligado)'}[novo.modoPix] || 'Chave recusada';
+  $('status').textContent = 'Ordem '+s;
+  $('status').className = 'pill '+(CORES[s]||'');
+  $('cota').textContent = 'Consultas usadas no mês: '+novo.uso+' de '+novo.limite+(novo.temSerp?'':'. Falta cadastrar SERPAPI_KEY.');
+}
+function pintarTitulo(novo){
+  const t = {ativa:'A IA está acompanhando os preços','aguardando pagamento':'Oferta encontrada. Falta pagar','comprada (simulada)':'Compra simulada concluída'}[novo.status];
+  $('titulo').textContent = t || 'Qual viagem você quer que eu compre?';
+  $('criar_titulo').hidden = !t;
+}
+function cartaoOferta([etapa, desc, preco, falhas]){
+  const m = String(desc).match(/^(.*?) ([A-Z]{3})-([A-Z]{3}) (\d{4}-\d{2}-\d{2}) (\d{2}:\d{2})( \(com conexão\))?$/);
+  const div = el('div',null,'oferta'+(falhas?'':' passa')+(m?'':' vendedor'));
+  const det = el('div',null,'det');
+  if(m){ det.append(el('strong',m[1]), el('small',m[2]+' para '+m[3]+', '+dia(m[4])+(m[6]?', com conexão':''))); }
+  else det.append(el('strong',desc));
+  const valor = el('div',reais(preco),'valor');
+  valor.append(el('span',falhas?'Fora: '+falhas:'Atende','pill '+(falhas?'bad':'ok')));
+  if(m) div.append(el('div',m[5],'hora'));
+  div.append(det, valor);
+  return div;
+}
+function pintarOfertas(u){
+  $('ofertas').hidden = !u;
+  if(!u) return;
+  $('quando').textContent = 'Última busca em '+new Date(u.quando).toLocaleString('pt-BR')+'. Os preços de voo são o total de ida e volta.';
+  const blocos = [];
+  [['Ida','Voos de ida'],['Volta','Voos de volta'],['Vendedor','Onde comprar']].forEach(([chave,titulo])=>{
+    const itens = u.itens.filter(i=>i[0]===chave);
+    if(!itens.length) return;
+    blocos.push(el('div',titulo,'grupo'), ...itens.slice(0,3).map(cartaoOferta));
+    if(itens.length>3){ const d=el('details'); d.append(el('summary','Ver mais '+(itens.length-3)), ...itens.slice(3).map(cartaoOferta)); blocos.push(d); }
+  });
+  $('avaliadas').replaceChildren(...blocos);
+}
+function pintarLog(log){
+  $('historico').hidden = !log.length;
+  const cor = {'Compra simulada':'ok','Aguardando pagamento':'warn',Erro:'bad'};
+  $('log').replaceChildren(...log.map(([quando,ida,volta,vendedor,total,decisao,motivo])=>{
+    const li = el('li',null,cor[decisao]||'');
+    li.append(el('strong',decisao+(total?', '+reais(String(total).replace(',','.')):'')), el('small',quando), el('small',motivo));
+    if(ida) li.append(el('small',[vendedor,ida,volta].filter(Boolean).join(' | ')));
+    return li;
+  }));
+}
+function pintar(novo, comForm){
+  estado=novo; if(comForm) preencher(novo.ordem);
+  pintarTitulo(novo); pintarPix(novo); pintarCondicoes(novo); pintarOfertas(novo.ultima); pintarLog(novo.log); pintarEtapas(); botoes();
+}
+function avisar(texto, tipo){
+  $('aviso').textContent = texto || ''; $('aviso').className = tipo || ''; $('aviso').hidden = !texto;
+}
+async function fazer(mensagem, tarefa){
+  ocupado=true; botoes(); avisar(mensagem,'ocupado');
+  let fim='', tipo='';
+  try{ fim = await tarefa(); }
+  catch(e){
+    fim = e.message || String(e); tipo='erro';
+    try{ pintar(await chamar('apiEstado'), false); }catch(_){}
+  }
+  ocupado=false; etapaLocal=null; botoes(); pintarEtapas(); avisar(fim,tipo);
+}
+function etapa(n, mensagem){ etapaLocal=n; pintarEtapas(); avisar(mensagem,'ocupado'); }
+function resultado(novo){
+  if(novo.status==='aguardando pagamento') return 'Oferta encontrada. Confira e simule o pagamento.';
+  if(novo.status==='comprada (simulada)') return 'Compra simulada concluída.';
+  if(novo.status==='ativa') return 'Ainda não houve compra' + (novo.log[0]?': '+novo.log[0][6]:'') + '. A IA continua monitorando.';
+  return 'Ordem '+novo.status+'.';
+}
+/** Autoriza os campos atuais e já faz a primeira busca. */
+async function autorizarEBuscar(){
+  etapa(1,'Autorizando a ordem…');
+  pintar(await chamar('apiAutorizar', lerCampos()), true);
+  etapa(2,'Ordem autorizada. Consultando o Google Voos, pode levar um minuto…');
+  const novo = await chamar('apiVerificar');
+  pintar(novo, false);
+  return resultado(novo);
+}
+$('interpretar').onclick = () => {
+  if(!$('pedido').value.trim()){ avisar('Escreva o pedido antes de buscar.','erro'); $('pedido').focus(); return; }
+  fazer('Interpretando o pedido…', async () => {
+    etapa(0,'Interpretando o pedido…');
+    const r = await chamar('apiInterpretar', $('pedido').value);
+    const vazio = v => v==null || v==='';
+    TEXTOS.forEach(c=>$(c).value = vazio(r[c]) ? (c in PADROES ? PADROES[c] : '') : r[c]);
+    MARCAS.forEach(c=>$(c).checked = r[c]==='sim');
+    const faltam = Object.keys(OBRIGATORIOS).filter(c=>vazio(r[c]));
+    Object.keys(OBRIGATORIOS).forEach(c=>$(c).parentElement.classList.toggle('falta',faltam.includes(c)));
+    if(faltam.length){
+      $('manual').open = true;
+      throw new Error('Faltou informar: '+faltam.map(c=>OBRIGATORIOS[c]).join(', ')+'. Complete o pedido ou os campos. Nada foi autorizado.');
+    }
+    try{ return await autorizarEBuscar(); }
+    catch(e){ if(estado.status!=='ativa') $('manual').open = true; throw e; }
+  });
+};
+$('autorizar').onclick = () => fazer('Autorizando a ordem…', autorizarEBuscar);
+$('exemplo').onclick = () => { $('pedido').value = EXEMPLO; $('pedido').focus(); };
+$('cancelar').onclick = () => fazer('Cancelando…', async () => { pintar(await chamar('apiCancelar'), true); return 'Ordem cancelada.'; });
+$('verificar').onclick = () => fazer('Consultando o Google Voos, pode levar um minuto…', async () => { const n=await chamar('apiVerificar'); pintar(n,false); return resultado(n); });
+$('pagar').onclick = () => fazer('Simulando o pagamento…', async () => {
+  const novo = await chamar('apiSimularPagamento'); pintar(novo, false);
+  return novo.status==='comprada (simulada)' ? 'Pagamento de teste confirmado. Compra simulada concluída.' : 'O Pix não foi pago. Veja o status da ordem.';
+});
+$('atualizar').onclick = () => fazer('Atualizando…', async () => { pintar(await chamar('apiEstado'), false); return ''; });
+botoes(); pintarEtapas();
+fazer('Carregando…', async () => { pintar(await chamar('apiEstado'), true); return ''; });
+</script>
+</body>
+</html>

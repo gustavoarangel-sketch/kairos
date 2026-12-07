@@ -1,0 +1,12 @@
+# nunca versionar chaves ou credenciais
+.env
+*.env
+.clasp.json
+.clasprc.json
+credentials*.json
+# gerados pelos testes
+testes/previa.html
+testes/estado*.json
+__pycache__/
+node_modules/
+testes/t_*.png
